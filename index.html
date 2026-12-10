@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#040406" />
+  <meta name="description" content="ASCII Bloom — Living botanical ASCII typography that sprouts flowers as you type, plus animated ASCII photo and video portraits with instant GIF, WebM, PNG, and interactive HTML card exports." />
+  <meta property="og:title" content="ASCII Bloom — Living Botanical Typography &amp; Portraits" />
+  <meta property="og:description" content="Type live to grow animated multi-layer ASCII flowers, or turn any photo &amp; video into glowing ASCII art. 100% browser-based, zero dependencies." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff4880'/%3E%3Cstop offset='1' stop-color='%23ffe066'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23040406'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='40' fill='url(%23g)'%3E*%3C/text%3E%3C/svg%3E" />
+  <title>ASCII Bloom — Living Botanical Typography &amp; Portraits</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="ASCII Bloom interactive canvas"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">*</span>
+      <div class="brand-text">
+        <span>ASCII Bloom</span>
+        <span class="brand-sub">Flora &amp; Portrait · by Ak10604</span>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" aria-label="Studio mode">
+      <button class="tab-btn active" data-mode="text" type="button">Text Bloom</button>
+      <button class="tab-btn" data-mode="image" type="button">Photo &amp; Video</button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="replayBtn" class="pill-btn" type="button" title="Replay animation (R)">Replay</button>
+      <button id="togglePanelBtn" class="pill-btn" type="button" title="Hide/show controls">Customize</button>
+      <button id="openExportBtn" class="pill-btn accent" type="button">Export</button>
+    </div>
+  </header>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+
+  <aside id="panel" class="panel" aria-label="Studio controls">
+    <div class="sheet-chrome">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Studio Controls</span>
+        <button id="closePanelBtn" class="pill-btn small" type="button">Done</button>
+      </div>
+    </div>
+    <!-- TEXT MODE CONTROLS -->
+    <section id="textControls" class="control-group">
+      <div class="field">
+        <label for="textInput">Type Your Text</label>
+        <textarea id="textInput" rows="2" maxlength="48" placeholder="Type words, a name, or a quote...">BLOOM</textarea>
+        <div class="chip-row" id="sampleTexts">
+          <button class="chip" data-text="BLOOM" type="button">BLOOM</button>
+          <button class="chip" data-text="CREATE" type="button">CREATE</button>
+          <button class="chip" data-text="STARLIGHT" type="button">STARLIGHT</button>
+          <button class="chip" data-text="FOREVER" type="button">FOREVER</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Living Effect</label>
+        <div class="seg-grid" id="textStyleGrid">
+          <button class="seg active" data-style="bloom" type="button">Flowers</button>
+          <button class="seg" data-style="sakura" type="button">Sakura</button>
+          <button class="seg" data-style="celestial" type="button">Starlight</button>
+          <button class="seg" data-style="matrix" type="button">Cyber Rain</button>
+          <button class="seg" data-style="sculpt" type="button">Clean Sculpt</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Typography</label>
+        <div class="seg-grid" id="textFontGrid">
+          <button class="seg active" data-font="serif" type="button">Serif</button>
+          <button class="seg" data-font="display" type="button">Display</button>
+          <button class="seg" data-font="mono" type="button">Mono</button>
+          <button class="seg" data-font="script" type="button">Script</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Palette</label>
+        <div class="swatch-row" id="textPalettes"></div>
+      </div>
+
+      <div class="field">
+        <label class="label-split">
+          <span>Background Mood</span>
+          <span id="harmonyNote" class="badge-note">Botanical Contrast</span>
+        </label>
+        <div class="bg-row" id="bgMoodRow">
+          <button class="bg-dot active" data-bg="" title="Palette Default" type="button" style="background:conic-gradient(#040406 0 180deg, #f5f0e6 180deg 360deg)"></button>
+          <button class="bg-dot" data-bg="#040406" title="Deep Obsidian" type="button" style="background:#040406"></button>
+          <button class="bg-dot" data-bg="#060917" title="Moonlit Indigo" type="button" style="background:#060917"></button>
+          <button class="bg-dot" data-bg="#040c08" title="Deep Moss" type="button" style="background:#040c08"></button>
+          <button class="bg-dot" data-bg="#15060d" title="Velvet Plum" type="button" style="background:#15060d"></button>
+          <button class="bg-dot" data-bg="#f5f0e6" title="Editorial Cream" type="button" style="background:#f5f0e6"></button>
+          <button class="bg-dot" data-bg="#eaeff5" title="Nordic Mist" type="button" style="background:#eaeff5"></button>
+          <label class="bg-picker-wrap" title="Pick any background color — text & flowers adapt via color theory">
+            <input id="customBgInput" type="color" value="#040406" />
+            <span>Pick</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field sliders">
+        <div class="slider-row">
+          <div class="slider-meta"><span>Bloom Richness</span><span id="valBloom" class="slider-val">75%</span></div>
+          <input id="bloomRange" type="range" min="0" max="1" step="0.05" value="0.75" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta"><span>Character Detail</span><span id="valDetail" class="slider-val">Fine</span></div>
+          <input id="textDensityRange" type="range" min="0" max="2" step="1" value="1" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta"><span>Atmospheric Glow</span><span id="valGlow" class="slider-val">65%</span></div>
+          <input id="textGlowRange" type="range" min="0" max="1" step="0.05" value="0.65" />
+        </div>
+      </div>
+
+      <p class="hint">Click or tap anywhere on the canvas to bloom extra ASCII petals.</p>
+    </section>
+
+    <!-- IMAGE & VIDEO MODE CONTROLS -->
+    <section id="imageControls" class="control-group" hidden>
+      <div class="field">
+        <label>Photo or Video (100% Local)</label>
+        <div class="upload-box" id="dropZone">
+          <label class="upload-btn">
+            Upload Photo / Video
+            <input id="imagePicker" type="file" accept="image/*,video/*" hidden />
+          </label>
+          <button id="samplePhotoBtn" class="ghost-btn" type="button">Sample</button>
+        </div>
+        <button id="videoPlayBtn" class="ghost-btn" type="button" hidden>Pause Video</button>
+      </div>
+
+      <div class="field">
+        <label>Detail Preset</label>
+        <div class="seg-grid three" id="imgDetailGrid">
+          <button class="seg" data-detail="0" type="button">Classic</button>
+          <button class="seg active" data-detail="1" type="button">Fine</button>
+          <button class="seg" data-detail="2" type="button">Ultra</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Color Palette</label>
+        <div class="swatch-row" id="imgPalettes"></div>
+      </div>
+
+      <div class="field sliders">
+        <div class="slider-row">
+          <div class="slider-meta"><span>Sharpness</span><span id="valContrast" class="slider-val">1.0x</span></div>
+          <input id="imgContrastRange" type="range" min="0.4" max="1.8" step="0.1" value="1.0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta"><span>Wind &amp; Motion</span><span id="valWind" class="slider-val">1.0x</span></div>
+          <input id="imgWindRange" type="range" min="0" max="2" step="0.1" value="1.0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-meta"><span>Atmospheric Glow</span><span id="valImgGlow" class="slider-val">55%</span></div>
+          <input id="imgGlowRange" type="range" min="0" max="1" step="0.05" value="0.55" />
+        </div>
+      </div>
+
+      <div class="field toggles">
+        <label class="toggle">
+          <input id="removeBgCheck" type="checkbox" checked />
+          <span>Auto Remove Backdrop</span>
+        </label>
+        <label class="toggle">
+          <input id="imgPetalsCheck" type="checkbox" />
+          <span>Floating Petals Overlay</span>
+        </label>
+      </div>
+
+      <div class="field action-row">
+        <button id="calibBtn" class="ghost-btn full" type="button">Calibrate Eyes &amp; Chin</button>
+        <button id="debugBtn" class="ghost-btn" type="button" title="Toggle overlay (D)">Debug</button>
+      </div>
+    </section>
+
+    <footer class="studio-credit">
+      Developed by <a href="https://github.com/Ak10604" target="_blank" rel="noopener noreferrer">Ak10604</a>
+    </footer>
+  </aside>
+
+  <!-- EXPORT MODAL -->
+  <div id="exportModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Export from ASCII Bloom</h2>
+        <button id="closeExportBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="export-options">
+        <div class="export-row">
+          <div>
+            <strong>Animated GIF (.gif)</strong>
+            <p>Crisp looping animation ready for chats &amp; socials.</p>
+          </div>
+          <div class="export-controls">
+            <select id="gifQuality">
+              <option value="480">480p (Fast)</option>
+              <option value="640" selected>640p (HD)</option>
+            </select>
+            <button id="exportGifBtn" class="pill-btn accent" type="button">Download GIF</button>
+          </div>
+        </div>
+
+        <div class="export-row">
+          <div>
+            <strong>Video Loop (.webm)</strong>
+            <p>Smooth 4-second 30fps live canvas recording.</p>
+          </div>
+          <button id="exportVideoBtn" class="pill-btn" type="button">Record 4s Video</button>
+        </div>
+
+        <div class="export-row">
+          <div>
+            <strong>High-Res Snapshot (.png)</strong>
+            <p>Full-resolution frame image.</p>
+          </div>
+          <button id="exportPngBtn" class="pill-btn" type="button">Save PNG</button>
+        </div>
+
+        <div class="export-row">
+          <div>
+            <strong>Plain ASCII Text (.txt)</strong>
+            <p>Copy or download monospace characters.</p>
+          </div>
+          <div class="export-controls">
+            <button id="copyTxtBtn" class="pill-btn" type="button">Copy Text</button>
+            <button id="downloadTxtBtn" class="pill-btn" type="button">.txt</button>
+          </div>
+        </div>
+
+        <div class="export-row">
+          <div>
+            <strong>Interactive HTML Card (.html)</strong>
+            <p>Self-contained living art card anyone can double-click.</p>
+          </div>
+          <button id="exportHtmlBtn" class="pill-btn" type="button">Save Card</button>
+        </div>
+      </div>
+
+      <div id="exportProgress" class="progress-wrap" hidden>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="progressText">Preparing...</span>
+      </div>
+
+      <div class="studio-credit compact">
+        ASCII Bloom · Developed by <a href="https://github.com/Ak10604" target="_blank" rel="noopener noreferrer">Ak10604</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="liveBar" class="live-bar">
+    <span class="live-dot" aria-hidden="true"></span>
+    <input id="liveTypeInput" type="text" maxlength="48" value="BLOOM" autocomplete="off" spellcheck="false"
+      placeholder="Type words — flowers bloom live..." />
+    <span class="live-hint">Type anywhere · Tap art to burst</span>
+    <button id="openControlsInlineBtn" class="pill-btn small mobile-only" type="button">Tune</button>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="gif-encoder.js"></script>
+  <script src="text-art.js"></script>
+  <script src="image-art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

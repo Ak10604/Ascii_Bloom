@@ -1,0 +1,22 @@
+# Personal media & generated portrait artifacts
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.webm
+*.mov
+my-portrait.js
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Runtime / environment caches
+node_modules/
+.env
+.env.*
